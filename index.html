@@ -23,16 +23,20 @@
   </div>
 
   <div class="setup-body">
-    <div class="field-col">
-      <div class="field field-map">
-        <span class="field-label" id="lbl-map">Map</span>
+    <div class="setup-col">
+      <div class="group">
+        <span class="label" id="lbl-map">Map</span>
         <div class="map-cards" role="radiogroup" aria-labelledby="lbl-map" id="mapCards"></div>
+        <div class="fade-row">
+          <label class="label-inline" for="fadeSetup">Fade</label>
+          <input type="range" class="fade" id="fadeSetup" min="15" max="100" step="5">
+        </div>
       </div>
 
-      <div class="field">
-        <span class="field-label" id="lbl-teams">Teams</span>
+      <div class="group">
+        <span class="label" id="lbl-teams">Teams</span>
         <div class="teams">
-          <div class="stepper" aria-labelledby="lbl-teams">
+          <div class="stepper" role="group" aria-labelledby="lbl-teams">
             <button type="button" id="teamsMinus" aria-label="Fewer teams">&minus;</button>
             <span id="teamsCount" aria-live="polite">4</span>
             <button type="button" id="teamsPlus" aria-label="More teams">+</button>
@@ -42,9 +46,9 @@
       </div>
     </div>
 
-    <div class="field-col">
-      <div class="field">
-        <span class="field-label" id="lbl-grid">Grid</span>
+    <div class="setup-col form">
+      <div class="row">
+        <span class="label" id="lbl-grid">Grid</span>
         <div class="seg" role="radiogroup" aria-labelledby="lbl-grid" data-setting="level">
           <button type="button" data-value="ten">0 to 10</button>
           <button type="button" data-value="twenty">0 to 20</button>
@@ -52,30 +56,55 @@
         </div>
       </div>
 
-      <div class="field">
-        <span class="field-label" id="lbl-clue">Clues</span>
+      <div class="row">
+        <span class="label" id="lbl-clue">Clues</span>
         <div class="seg" role="radiogroup" aria-labelledby="lbl-clue" data-setting="clue">
-          <button type="button" data-value="arrows"><svg class="seg-ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 28L27 13M18 12.5h9.5V22" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Arrows</button>
-          <button type="button" data-value="heat"><svg class="seg-ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="#C62828"/><circle cx="28" cy="13" r="8" fill="#F2A33A"/><circle cx="12" cy="28" r="8" fill="#9DCFEA"/><circle cx="28" cy="28" r="8" fill="#1F4E79"/></svg>Hot / cold</button>
-          <button type="button" data-value="steps"><svg class="seg-ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="3"/><text x="20" y="27.5" text-anchor="middle" font-size="21" font-weight="600" fill="currentColor">6</text></svg>Steps away</button>
+          <button type="button" data-value="arrows">Arrows</button>
+          <button type="button" data-value="heat">Hot / cold</button>
+          <button type="button" data-value="steps">Steps away</button>
         </div>
       </div>
 
-      <div class="field">
-        <span class="field-label" id="lbl-chests">Chests</span>
-        <div class="seg seg-small" role="radiogroup" aria-labelledby="lbl-chests" data-setting="chests">
-          <button type="button" data-value="1">1</button>
-          <button type="button" data-value="2">2</button>
-          <button type="button" data-value="3">3</button>
+      <div class="row">
+        <span class="label" id="lbl-chests">Chests</span>
+        <div class="row-pair">
+          <div class="seg seg-num" role="radiogroup" aria-labelledby="lbl-chests" data-setting="chests">
+            <button type="button" data-value="1">1</button>
+            <button type="button" data-value="2">2</button>
+            <button type="button" data-value="3">3</button>
+          </div>
+          <div class="values" role="group" aria-label="Points per chest">
+            <span class="label-inline" aria-hidden="true">Points</span>
+            <input type="number" class="value-in" data-k="0" min="1" max="20" inputmode="numeric" aria-label="Points, first chest">
+            <input type="number" class="value-in" data-k="1" min="1" max="20" inputmode="numeric" aria-label="Points, second chest">
+            <input type="number" class="value-in" data-k="2" min="1" max="20" inputmode="numeric" aria-label="Points, third chest">
+          </div>
         </div>
       </div>
 
+      <div class="row">
+        <span class="label" id="lbl-bonus">Bonuses</span>
+        <div class="seg" role="radiogroup" aria-labelledby="lbl-bonus" data-setting="bonus">
+          <button type="button" data-value="off">Off</button>
+          <button type="button" data-value="some">Sometimes</button>
+          <button type="button" data-value="often">Often</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <span class="label" id="lbl-path">Path</span>
+        <div class="seg" role="radiogroup" aria-labelledby="lbl-path" data-pref="path">
+          <button type="button" data-value="off">Off</button>
+          <button type="button" data-value="show">Show</button>
+          <button type="button" data-value="draw">Draw</button>
+        </div>
+      </div>
     </div>
   </div>
 
   <div class="setup-actions">
-    <button type="button" id="resumeBtn" class="btn btn-secondary" hidden>Resume game</button>
-    <button type="button" id="startBtn" class="btn btn-primary">Start</button>
+    <button type="button" id="resumeBtn" class="btn btn-quiet btn-lg" hidden>Resume game</button>
+    <button type="button" id="startBtn" class="btn btn-primary btn-lg">Start</button>
   </div>
 </section>
 
@@ -86,8 +115,10 @@
       <defs>
         <clipPath id="gridClip"><rect id="gridClipRect" x="0" y="0" width="0" height="0"/></clipPath>
       </defs>
-      <g id="mapLayer" clip-path="url(#gridClip)"></g>
+      <g id="mapLayer" class="map-art" clip-path="url(#gridClip)"></g>
+      <g id="shadeLayer" clip-path="url(#gridClip)"></g>
       <g id="gridLayer"></g>
+      <g id="guideLayer"></g>
       <g id="pathLayer"></g>
       <g id="marksLayer"></g>
       <g id="labelLayer"></g>
@@ -97,39 +128,73 @@
   </div>
 
   <aside class="panel">
-    <div class="turn-row">
-      <div class="turn" id="turn"></div>
-      <div class="chest-row" id="chestRow" aria-label="Chests"></div>
-    </div>
-
-    <div class="message" id="message" aria-live="polite"></div>
-
-    <div class="entry">
-      <div class="coord" aria-label="Point to dig">
-        <span class="paren">(</span>
-        <button type="button" class="slot slot-x" data-slot="x" id="slotX" aria-label="x"></button>
-        <span class="comma">,</span>
-        <button type="button" class="slot slot-y" data-slot="y" id="slotY" aria-label="y"></button>
-        <span class="paren">)</span>
-      </div>
-      <div class="pad" id="pad"></div>
-      <div class="dig-row">
-        <button type="button" id="clearBtn" class="btn btn-secondary">Clear</button>
-        <button type="button" id="digBtn" class="btn btn-primary">Dig</button>
-      </div>
-    </div>
-
     <div class="scores" id="scores"></div>
 
-    <div class="tools">
-      <button type="button" id="undoBtn">Undo</button>
-      <button type="button" id="revealBtn">Reveal</button>
-      <button type="button" id="pathBtn" aria-pressed="true">Path</button>
-      <button type="button" id="soundBtn" aria-pressed="true">Sound</button>
-      <button type="button" id="fsBtn">Full screen</button>
-      <button type="button" id="menuBtn">Menu</button>
+    <div class="clue" id="clue" aria-live="polite"></div>
+
+    <div class="action">
+      <div class="turn-row">
+        <div class="turn" id="turn"></div>
+        <div class="chest-row" id="chestRow" aria-label="Chests this round"></div>
+      </div>
+
+      <div class="coord-row">
+        <div class="coord" aria-label="Point to dig">
+          <span class="paren">(</span>
+          <button type="button" class="slot slot-x" data-slot="x" id="slotX" aria-label="x"></button>
+          <span class="comma">,</span>
+          <button type="button" class="slot slot-y" data-slot="y" id="slotY" aria-label="y"></button>
+          <span class="paren">)</span>
+        </div>
+        <button type="button" id="clearBtn" class="btn btn-tile">Clear</button>
+      </div>
+
+      <div class="draw-hint" id="drawHint" hidden></div>
+      <div class="pad" id="pad"></div>
+      <button type="button" id="digBtn" class="btn btn-dig">Dig</button>
+    </div>
+
+    <div class="footer">
+      <button type="button" id="undoBtn" class="btn btn-tile">Undo</button>
+      <button type="button" id="settingsBtn" class="btn btn-tile" aria-haspopup="dialog">Settings</button>
     </div>
   </aside>
+
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+    <div class="sheet-head">
+      <h2 id="sheetTitle">Settings</h2>
+      <button type="button" id="sheetDone" class="btn btn-primary">Done</button>
+    </div>
+
+    <div class="row">
+      <span class="label" id="lbl-path2">Path</span>
+      <div class="seg" role="radiogroup" aria-labelledby="lbl-path2" data-pref="path">
+        <button type="button" data-value="off">Off</button>
+        <button type="button" data-value="show">Show</button>
+        <button type="button" data-value="draw">Draw</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <label class="label" for="fadePlay">Map fade</label>
+      <input type="range" class="fade" id="fadePlay" min="15" max="100" step="5">
+    </div>
+
+    <div class="row">
+      <span class="label" id="lbl-sound">Sound</span>
+      <div class="seg" role="radiogroup" aria-labelledby="lbl-sound" data-pref="sound">
+        <button type="button" data-value="on">On</button>
+        <button type="button" data-value="off">Off</button>
+      </div>
+    </div>
+
+    <div class="sheet-actions">
+      <button type="button" id="revealBtn" class="btn btn-tile">Reveal treasure</button>
+      <button type="button" id="fsBtn" class="btn btn-tile">Full screen</button>
+      <button type="button" id="menuBtn" class="btn btn-tile">Setup</button>
+    </div>
+  </div>
 </section>
 
 <canvas id="confetti" aria-hidden="true"></canvas>

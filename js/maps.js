@@ -384,7 +384,7 @@
       var c = r1((i * size) / 10);
       g += '<path d="M' + c + ',0 V' + size + ' M0,' + c + ' H' + size + '"/>';
     }
-    return '<svg viewBox="0 0 ' + size + ' ' + size + '" aria-hidden="true">' + s +
+    return '<svg viewBox="0 0 ' + size + ' ' + size + '" aria-hidden="true"><g class="map-art">' + s + '</g>' +
       '<g stroke="' + INK + '" stroke-opacity="0.22" stroke-width="1.2" fill="none">' + g + '</g>' +
       '<rect x="1" y="1" width="' + (size - 2) + '" height="' + (size - 2) + '" fill="none" stroke="' + INK + '" stroke-opacity="0.45" stroke-width="2"/></svg>';
   }
